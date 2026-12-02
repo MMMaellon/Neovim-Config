@@ -19,7 +19,11 @@ vim.api.nvim_create_autocmd({ 'BufEnter' }, {
   pattern = 'term://*',
   callback = function()
     vim.schedule(function()
-      vim.cmd(':startinsert')
+      -- The terminal's command may already have exited by the time this callback
+      -- runs, which leaves the buffer non-modifiable and startinsert fails with E21.
+      if vim.bo.modifiable then
+        vim.cmd(':startinsert')
+      end
     end)
   end,
 })
