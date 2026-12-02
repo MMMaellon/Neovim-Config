@@ -105,9 +105,34 @@ vim.keymap.set('n', '<leader>k', function()
   vim.schedule(open_diag_float)
 end, { desc = "Previous Diagnostic" })
 
--- quick find and replace
-vim.keymap.set('n', '<leader>s', [[:%s/<C-r><C-w>/<C-r><C-w>/gIc<Left><Left><Left><Left><Space><Backspace>]],
-  { desc = 'Auto :s///g replace' })
+local lt = function(s) return (s:gsub('<', '<lt>')) end   -- feedkeys-safe '<'
+
+local function feed_substitute(pattern)
+  if pattern == nil or pattern == '' then return end
+  if pattern:find('\n', 1, true) then          -- :s can never match across lines
+    vim.notify('Visual :s cannot match a multi-line pattern', vim.log.levels.WARN)
+    return
+  end
+  local pat = vim.fn.escape(pattern, [[\^$/~]])   -- pattern slot, \V = literal text
+  local rep = vim.fn.escape(pattern, [[\/&]])     -- replacement slot: \ & /
+  local cmd = (':<C-u>%%s/\\V%s/%s/gIc<Left><Left><Left><Left><Space><Backspace>')
+    :format(lt(pat), lt(rep))
+  vim.api.nvim_input(cmd)
+end
+
+vim.keymap.set('n', '<leader>s', function()
+  feed_substitute(vim.fn.expand('<cword>'))
+end, { desc = 'Auto :s///g replace (word)' })
+
+vim.keymap.set({ 'v', 'x' }, '<leader>s', function()
+  local mode = vim.fn.mode(1)
+  local v, c = vim.fn.getpos('v'), vim.fn.getpos('.')
+  local l1, c1, l2, c2 = v[2], v[3], c[2], c[3]
+  if l1 > l2 or (l1 == l2 and c1 > c2) then l1, c1, l2, c2 = l2, c2, l1, c1 end
+  if mode == 'V' then return end            -- whole lines always span lines
+  feed_substitute(table.concat(
+    vim.api.nvim_buf_get_text(vim.api.nvim_get_current_buf(), l1 - 1, c1 - 1, l2 - 1, c2), '\n'))
+end, { desc = 'Auto :s///g replace (Visual)' })
 
 -- Zoom in and out
 if vim.g.neovide == true then
