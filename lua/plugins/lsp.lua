@@ -67,7 +67,7 @@ return {
 					-- Add any other "helper" LSPs to this list
 					return c.name ~= "typos_lsp"
 				end,
-				bufnr = bufnr,
+				bufnr = vim.api.nvim_get_current_buf(),
 				async = false,
 			})
 		end
@@ -163,7 +163,7 @@ return {
 
 		-- Ensure mason-lspconfig installs the servers defined in your `lsps` table *except* Roslyn which isn't provided by Mason
 		local mason_ensure_installed = vim.tbl_filter(function(server)
-			return server ~= "roslyn" ~= "roc_ls"
+			return not vim.tbl_contains({ "roslyn", "roslyn_ls", "roc", "roc_ls" }, server)
 		end, vim.tbl_keys(lsps))
 
 		mason_lspconfig.setup({
@@ -184,7 +184,7 @@ return {
 		vim.lsp.config("roc", {
 			cmd = { "roc", "experimental-lsp" },
 			filetypes = { "roc" },
-			root_merkers = { "main.roc", ".git" },
+			root_markers = { "main.roc", ".git" },
 		})
 		vim.lsp.enable("roc")
 
