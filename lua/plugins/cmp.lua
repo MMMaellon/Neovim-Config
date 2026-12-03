@@ -1,6 +1,6 @@
 return {
   "hrsh7th/nvim-cmp",
-  event = "insertEnter",
+  event = "InsertEnter",
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     "hrsh7th/cmp-cmdline",
