@@ -134,7 +134,6 @@ return {
 	-- 	tag = 'legacy',
 	-- 	opts = {}
 	-- }, -- status updates for LSPs
-	{ 'L3MON4D3/LuaSnip' },
 
 	-- special library for better nvim docs when editing configs
 	{ 'folke/neodev.nvim',        opts = {} }, -- opts = {} is the same as calling .setup() later
