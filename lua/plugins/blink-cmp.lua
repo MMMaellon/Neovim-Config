@@ -51,8 +51,10 @@ return
     completion = {
       -- Documentation auto-shows for the item you've selected (Tab/C-n) —
       -- it hangs off the select event, so it never appears while typing
-      -- with nothing selected. Delays are 0: show and update instantly.
-      documentation = { auto_show = true, auto_show_delay_ms = 0, update_delay_ms = 0 },
+      -- with nothing selected. Showing is instant (0ms); blink enforces a
+      -- 50ms floor on updates when moving between items (lower = lag),
+      -- and a failed config assert aborts blink's entire setup.
+      documentation = { auto_show = true, auto_show_delay_ms = 0, update_delay_ms = 50 },
       -- Don't auto-highlight/preview-insert the first item: the popup stays
       -- out of the way of typing (and Enter remains a plain newline).
       list = { selection = { preselect = false } },
