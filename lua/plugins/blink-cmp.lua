@@ -35,7 +35,12 @@ return
     },
 
     -- (Default) Only show the documentation popup when manually triggered
-    completion = { documentation = { auto_show = false } },
+    completion = {
+      documentation = { auto_show = false },
+      -- Don't auto-highlight/preview-insert the first item: the popup stays
+      -- out of the way of typing (and Enter remains a plain newline).
+      list = { selection = { preselect = false } },
+    },
 
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
