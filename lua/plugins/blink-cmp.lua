@@ -36,6 +36,10 @@ return
       ['<CR>'] = { 'accept', 'fallback' },
       -- Esc closes the popup when open; otherwise behaves like normal-mode Esc.
       ['<Esc>'] = { 'cancel', 'fallback' },
+      -- PageUp/PageDown scroll the documentation pane while it's open;
+      -- otherwise they keep their normal behavior.
+      ['<PageUp>'] = { 'scroll_documentation_up', 'fallback' },
+      ['<PageDown>'] = { 'scroll_documentation_down', 'fallback' },
     },
 
     appearance = {
@@ -44,9 +48,11 @@ return
       nerd_font_variant = 'mono'
     },
 
-    -- (Default) Only show the documentation popup when manually triggered
     completion = {
-      documentation = { auto_show = false },
+      -- Documentation auto-shows for the item you've selected (Tab/C-n) —
+      -- it hangs off the select event, so it never appears while typing
+      -- with nothing selected. 500ms delay is blink's default.
+      documentation = { auto_show = true },
       -- Don't auto-highlight/preview-insert the first item: the popup stays
       -- out of the way of typing (and Enter remains a plain newline).
       list = { selection = { preselect = false } },
