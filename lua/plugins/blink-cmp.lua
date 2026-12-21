@@ -51,12 +51,17 @@ return
     completion = {
       -- Documentation auto-shows for the item you've selected (Tab/C-n) —
       -- it hangs off the select event, so it never appears while typing
-      -- with nothing selected. 500ms delay is blink's default.
-      documentation = { auto_show = true },
+      -- with nothing selected. Delays are 0: show and update instantly.
+      documentation = { auto_show = true, auto_show_delay_ms = 0, update_delay_ms = 0 },
       -- Don't auto-highlight/preview-insert the first item: the popup stays
       -- out of the way of typing (and Enter remains a plain newline).
       list = { selection = { preselect = false } },
     },
+
+    -- Signature help: function parameters while typing inside a call.
+    -- Auto-shows on trigger characters like "(" (blink's trigger defaults);
+    -- C-k toggles it manually.
+    signature = { enabled = true },
 
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
