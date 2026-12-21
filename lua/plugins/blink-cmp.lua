@@ -26,7 +26,17 @@ return
     -- C-k: Toggle signature help (if signature.enabled = true)
     --
     -- See :h blink-cmp-config-keymap for defining your own keymap
-    keymap = { preset = 'default' },
+    keymap = {
+      preset = 'default',
+      -- Tab/S-Tab cycle the completion menu; with a snippet active they jump
+      -- placeholders; otherwise they insert a literal tab (blank-line indent).
+      ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
+      ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
+      -- Enter accepts only an explicitly selected item; otherwise a plain newline.
+      ['<CR>'] = { 'accept', 'fallback' },
+      -- Esc closes the popup when open; otherwise behaves like normal-mode Esc.
+      ['<Esc>'] = { 'cancel', 'fallback' },
+    },
 
     appearance = {
       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
