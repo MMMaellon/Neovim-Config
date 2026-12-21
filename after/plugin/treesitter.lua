@@ -11,6 +11,9 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(ev)
     local lang = vim.treesitter.language.get_lang(ev.match)
     if lang and pcall(vim.treesitter.start, ev.buf, lang) then
+      if lang ~= 'roc' then
+        vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      end
     else
       -- no parser/queries for this filetype: fall back to regex syntax
       vim.bo[ev.buf].syntax = ev.match

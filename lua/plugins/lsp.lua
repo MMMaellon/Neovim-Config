@@ -158,8 +158,8 @@ return {
 		-- Ensure the servers above are installed
 
 		-- nvim-cmp supports additional completion capabilities, so broadcast that to servers
-		local capabilities = vim.lsp.protocol.make_client_capabilities()
-		capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
+		-- local capabilities = vim.lsp.protocol.make_client_capabilities()
+		-- capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
 
 		-- Ensure mason-lspconfig installs the servers defined in your `lsps` table *except* Roslyn which isn't provided by Mason
 		local mason_ensure_installed = vim.tbl_filter(function(server)
